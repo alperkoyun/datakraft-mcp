@@ -1,6 +1,10 @@
 # DataKraft MCP Server
 
+[![datakraft-mcp MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/alperkoyun/datakraft-mcp/badges/score.svg)](https://glama.ai/mcp/servers/alperkoyun/datakraft-mcp)
+
 Official Model Context Protocol (MCP) server for [DataKraft's Apify Actors](https://apify.com/datakraft) — fast, pay-only-for-results web data tools for Claude, Cursor, Windsurf, and AI agents.
+
+[![datakraft-mcp MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/alperkoyun/datakraft-mcp/badges/card.svg)](https://glama.ai/mcp/servers/alperkoyun/datakraft-mcp)
 
 ## Included Tools
 
