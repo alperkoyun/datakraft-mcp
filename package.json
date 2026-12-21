@@ -1,6 +1,6 @@
 {
   "name": "datakraft-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP Server for DataKraft Apify Actors: YouTube creator email finder, website contact enricher, and ATS company jobs scraper.",
   "type": "module",
   "bin": {

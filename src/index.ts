@@ -61,48 +61,81 @@ async function callApifyActor(actorSlug: string, input: Record<string, unknown>)
 
 const server = new McpServer({
   name: "datakraft-mcp",
-  version: "0.1.0",
+  version: "0.1.1",
 });
 
-server.tool(
+server.registerTool(
   "find_youtube_channel_emails",
-  "Find MX-verified business emails, channel stats, websites, and social links for YouTube creators via datakraft/youtube-email-finder on Apify ($5/1K verified emails).",
   {
-    channelUrls: z.array(z.string()).optional().describe("YouTube channel URLs, @handles, or UC... IDs."),
-    searchKeywords: z.array(z.string()).optional().describe("Keywords to search YouTube channels."),
-    maxChannels: z.number().int().min(1).max(1000).default(25).describe("Max unique channels to process."),
-    minSubscribers: z.number().int().min(0).default(0).describe("Minimum subscribers for deep website scan."),
-    deepWebsiteScan: z.boolean().default(true).describe("Follow Linktree/website contact pages."),
-    onlyWithEmail: z.boolean().default(true).describe("Only return channels with a valid email."),
-    verifyEmailMx: z.boolean().default(true).describe("Validate email domain DNS MX records."),
+    title: "Find YouTube Channel Emails",
+    description:
+      "Find MX-verified business emails, channel metadata, subscriber/view stats, websites, and social links for YouTube creators via datakraft/youtube-email-finder on Apify ($5/1K verified emails).",
+    inputSchema: {
+      channelUrls: z.array(z.string()).optional().describe("YouTube channel URLs, @handles, or UC... IDs."),
+      searchKeywords: z.array(z.string()).optional().describe("Keywords to search YouTube channels."),
+      maxChannels: z.number().int().min(1).max(1000).default(25).describe("Max unique channels to process."),
+      minSubscribers: z.number().int().min(0).default(0).describe("Minimum subscribers for deep website scan."),
+      deepWebsiteScan: z.boolean().default(true).describe("Follow Linktree/website contact pages."),
+      onlyWithEmail: z.boolean().default(true).describe("Only return channels with a valid email."),
+      verifyEmailMx: z.boolean().default(true).describe("Validate email domain DNS MX records."),
+    },
+    annotations: {
+      title: "Find YouTube Channel Emails",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
   },
   async (args) => callApifyActor("datakraft~youtube-email-finder", args)
 );
 
-server.tool(
+server.registerTool(
   "enrich_website_contacts",
-  "Extract MX-verified business emails, phone numbers, social media profiles, and metadata from websites/domains via datakraft/website-contact-enricher on Apify ($2/1K sites).",
   {
-    startUrls: z.array(z.string()).min(1).describe("Website URLs or bare domains (e.g. 'apify.com')."),
-    maxDomains: z.number().int().min(1).max(2000).default(50).describe("Max unique domains to process."),
-    maxPagesPerDomain: z.number().int().min(1).max(10).default(4).describe("Homepage + contact/about subpages."),
-    onlyWithContacts: z.boolean().default(true).describe("Only return sites with email or phone."),
-    verifyEmailMx: z.boolean().default(true).describe("Validate email domain DNS MX records."),
+    title: "Enrich Website Contacts",
+    description:
+      "Extract MX-verified business emails, phone numbers, social media profiles, and site metadata from websites/domains via datakraft/website-contact-enricher on Apify ($2/1K sites).",
+    inputSchema: {
+      startUrls: z.array(z.string()).min(1).describe("Website URLs or bare domains (e.g. 'apify.com')."),
+      maxDomains: z.number().int().min(1).max(2000).default(50).describe("Max unique domains to process."),
+      maxPagesPerDomain: z.number().int().min(1).max(10).default(4).describe("Homepage + contact/about subpages."),
+      onlyWithContacts: z.boolean().default(true).describe("Only return sites with email or phone."),
+      verifyEmailMx: z.boolean().default(true).describe("Validate email domain DNS MX records."),
+    },
+    annotations: {
+      title: "Enrich Website Contacts",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
   },
   async (args) => callApifyActor("datakraft~website-contact-enricher", args)
 );
 
-server.tool(
+server.registerTool(
   "scrape_company_ats_jobs",
-  "Extract live job listings from company career boards (Greenhouse, Lever, Ashby, SmartRecruiters) via datakraft/ats-career-jobs-scraper on Apify ($2/1K jobs).",
   {
-    companies: z.array(z.string()).min(1).describe("Company slugs (e.g. 'stripe', 'linear') or ATS board URLs."),
-    keywords: z.array(z.string()).optional().describe("Optional keywords to match in title/department/description."),
-    locationFilter: z.string().optional().describe("Optional case-insensitive location filter."),
-    remoteOnly: z.boolean().default(false).describe("Only return remote jobs."),
-    maxJobsPerCompany: z.number().int().min(1).max(1000).default(50).describe("Max matching jobs per company."),
-    maxTotalJobs: z.number().int().min(1).max(10000).default(200).describe("Global cap across companies."),
-    includeDescription: z.boolean().default(true).describe("Include plain-text job description snippet."),
+    title: "Scrape Company ATS Jobs",
+    description:
+      "Extract live job listings (title, location, remote flag, department, apply URL, description snippet) from Greenhouse, Lever, Ashby, and SmartRecruiters career boards via datakraft/ats-career-jobs-scraper on Apify ($2/1K jobs).",
+    inputSchema: {
+      companies: z.array(z.string()).min(1).describe("Company slugs (e.g. 'stripe', 'linear') or ATS board URLs."),
+      keywords: z.array(z.string()).optional().describe("Optional keywords to match in title/department/description."),
+      locationFilter: z.string().optional().describe("Optional case-insensitive location filter."),
+      remoteOnly: z.boolean().default(false).describe("Only return remote jobs."),
+      maxJobsPerCompany: z.number().int().min(1).max(1000).default(50).describe("Max matching jobs per company."),
+      maxTotalJobs: z.number().int().min(1).max(10000).default(200).describe("Global cap across companies."),
+      includeDescription: z.boolean().default(true).describe("Include plain-text job description snippet."),
+    },
+    annotations: {
+      title: "Scrape Company ATS Jobs",
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    },
   },
   async (args) => callApifyActor("datakraft~ats-career-jobs-scraper", args)
 );
