@@ -1,0 +1,23 @@
+{
+  "name": "datakraft-mcp",
+  "version": "0.1.0",
+  "description": "MCP Server for DataKraft Apify Actors: YouTube creator email finder, website contact enricher, and ATS company jobs scraper.",
+  "type": "module",
+  "bin": {
+    "datakraft-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "node test/smoke.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  },
+  "license": "MIT"
+}
